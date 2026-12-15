@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>治験のミライ｜生成AIと一緒に進める、治験の現場の話</title>
+<meta name="description" content="仕事を覚えてきた頃の臨床開発スタッフのための、治験×生成AIの実務メモ。実務で役立つネタ、規制・ガイダンス、失敗・注意事例を現場目線で。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">治験のミライ</a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#latest">最新の話題</a>
+      <a href="articles.html">記事一覧</a>
+      <a href="glossary.html">用語集</a>
+      <a href="#categories">カテゴリ</a>
+      <a href="#keyword">今日のキーワード</a>
+      <a href="#about">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <!-- 背景エフェクト: Codrops「Ambient Canvas Backgrounds」の Shift を統合・改変
+         (Sean Free / Codrops, https://tympanus.net/codrops/2018/12/13/ambient-canvas-backgrounds/) -->
+    <canvas class="hero-shift" id="hero-shift" aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">臨床開発スタッフのための実務メモ</p>
+      <h1>治験のミライ</h1>
+      <p class="hero-subtitle"><span class="phrase">生成AIと一緒に</span><span class="phrase">進める、治験の現場の話</span></p>
+      <p class="hero-lead">仕事を覚えてきた頃に気になる、「AIに何を任せて、どこを自分で確かめるか」。実務のネタも、規制の動きも、失敗事例も、現場で使える形で置いていきます。</p>
+      <p class="hero-actions"><a class="button" href="articles/ich-e6r3-annex2.html">最新の記事を読む</a> <a class="button" href="articles.html">記事一覧を見る</a></p>
+    </div>
+  </section>
+
+  <section id="latest" class="section">
+    <div class="wrap">
+      <h2><span class="section-no">01</span>最新の話題</h2>
+      <p class="section-lead">新しい記事と、置き方サンプルのカードです。サンプルには「サンプル」と明記しています。</p>
+      <div class="cards">
+        <article class="card">
+          <a class="card-link" href="articles/ich-e6r3-annex2.html">
+          <p class="card-cat">規制・ガイダンス</p>
+          <p class="card-date">2026年12月13日</p>
+          <h3>ICH E6(R3) Annex 2が確定。まず確認したい3つのこと</h3>
+          <ul class="chips">
+            <li class="chip chip-time">4分で読める</li>
+            <li class="chip chip-level">実務者向け</li>
+            <li class="chip chip-point">一次情報リンク付き</li>
+          </ul>
+          <p>採択日、単体で読まないこと、単独版の期限を一次情報で確認します。</p>
+          </a>
+        </article>
+        <article class="card">
+          <p class="card-cat">規制・ガイダンス</p>
+          <h3>サンプル：ガイダンスを読むとき、まず確認する3つのこと</h3>
+          <ul class="chips">
+            <li class="chip chip-time">8分で読める</li>
+            <li class="chip chip-level">実務者向け</li>
+            <li class="chip chip-point">一次情報リンク付き</li>
+          </ul>
+          <p>文書の状態（案／確定）と日付を混同しないための読み方のサンプルカードです。</p>
+        </article>
+        <article class="card">
+          <p class="card-cat">失敗・注意事例</p>
+          <h3>サンプル：もっともらしい出力に引っかからないために</h3>
+          <ul class="chips">
+            <li class="chip chip-time">5分で読める</li>
+            <li class="chip chip-level">実務者向け</li>
+            <li class="chip chip-point">チェックリストあり</li>
+          </ul>
+          <p>出典を確認する習慣を、日常の作業にどう組み込むかのサンプルカードです。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="section section-alt">
+    <div class="wrap">
+      <h2><span class="section-no">02</span>カテゴリ</h2>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="articles.html">実務で役立つネタ</a></h3>
+          <p>日々の臨床開発の仕事で、生成AIをどう使うか。任せる範囲の決め方から、確認の仕方まで。</p>
+        </article>
+        <article class="card">
+          <h3><a href="articles.html">規制・ガイダンス</a></h3>
+          <p>当局やICHの動きを、一次情報に基づいて。案なのか確定なのかを分けて書きます。</p>
+        </article>
+        <article class="card">
+          <h3><a href="articles.html">失敗・注意事例</a></h3>
+          <p>当局が注意した事例や、現場で起きがちな落とし穴。同じ轍を踏まないためのメモです。</p>
+        </article>
+      </div>
+
+      <figure class="flow" aria-labelledby="flow-title">
+        <figcaption id="flow-title">AIと一緒に進める、基本の流れ</figcaption>
+        <ol class="flow-steps">
+          <li><span class="flow-name">線を引く</span><span class="flow-desc">任せる範囲を決める</span></li>
+          <li><span class="flow-name">任せる</span><span class="flow-desc">下書きや整理を任せる</span></li>
+          <li><span class="flow-name">確かめる</span><span class="flow-desc">一次情報で裏を取る</span></li>
+          <li><span class="flow-name">残す</span><span class="flow-desc">判断の記録を残す</span></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section id="keyword" class="section">
+    <div class="wrap">
+      <h2><span class="section-no">03</span>今日のキーワード</h2>
+      <div class="keyword-card">
+        <p class="keyword-source" id="keyword-source">最新記事から</p>
+        <p class="keyword-term" id="keyword-term">ICH E6(R3)</p>
+        <p class="keyword-full" id="keyword-full">ICH Guideline for Good Clinical Practice E6(R3)</p>
+        <p id="keyword-desc">治験の実施基準GCPの国際ガイドライン。Principles、Annex 1、Annex 2を統合した単一のガイドラインとして公開されています。</p>
+        <button type="button" class="button button-sub" id="keyword-button">別のキーワードを見る</button>
+        <p class="keyword-more"><a href="glossary.html">用語集で全部見る</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section section-alt">
+    <div class="wrap">
+      <h2><span class="section-no">04</span>このサイトについて</h2>
+      <p>「治験のミライ」は、仕事を覚えてきた頃の臨床開発スタッフに向けた、治験×生成AIの実務メモです。</p>
+      <p>実務で役立つネタ、規制・ガイダンス、失敗・注意事例の3つを柱に、根拠のある情報だけを置きます。確認できなかったことは、確認できなかったと書きます。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>治験のミライ｜生成AIと一緒に進める、治験の現場の話</p>
+    <p class="credit">ヒーロー背景: <a href="https://tympanus.net/codrops/2018/12/13/ambient-canvas-backgrounds/">Codrops「Ambient Canvas Backgrounds」Shift</a>（Sean Free）を統合・改変</p>
+  </div>
+</footer>
+<script src="glossary.js"></script>
+<script src="articles.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

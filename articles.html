@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記事一覧｜治験のミライ</title>
+<meta name="description" content="治験のミライの記事一覧。実務で役立つネタ、規制・ガイダンス、失敗・注意事例を検索・絞り込みできます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">治験のミライ</a>
+    <nav aria-label="メニュー">
+      <a href="index.html">トップ</a>
+      <a href="articles.html" aria-current="page">記事一覧</a>
+      <a href="glossary.html">用語集</a>
+      <a href="index.html#categories">カテゴリ</a>
+      <a href="index.html#about">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>記事一覧</h1>
+      <p>仕事を覚えてきた頃の臨床開発スタッフへ。気になる言葉で探すか、カテゴリで絞って読んでください。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="toolbar" role="search">
+        <label for="article-search">記事を探す</label>
+        <input class="search-input" id="article-search" type="search" placeholder="例：ICH、Annex、議事メモ" autocomplete="off">
+        <div class="filter-row" role="group" aria-label="カテゴリで絞り込む">
+          <button type="button" class="filter-button" data-cat="all" aria-pressed="true">すべて</button>
+          <button type="button" class="filter-button" data-cat="jitsumu" aria-pressed="false">実務で役立つネタ</button>
+          <button type="button" class="filter-button" data-cat="kisei" aria-pressed="false">規制・ガイダンス</button>
+          <button type="button" class="filter-button" data-cat="shippai" aria-pressed="false">失敗・注意事例</button>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+      <div class="cards" id="article-list"></div>
+      <div class="empty" id="article-empty" hidden>
+        <p>見つかりませんでした。言葉を短くするか、カテゴリを「すべて」に戻してみてください。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>治験のミライ｜生成AIと一緒に進める、治験の現場の話</p>
+  </div>
+</footer>
+<script src="articles.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("article-list");
+  var empty = document.getElementById("article-empty");
+  var count = document.getElementById("result-count");
+  var search = document.getElementById("article-search");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-button"));
+  var activeCat = "all";
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function cardHtml(a) {
+    var inner =
+      '<p class="card-cat">' + escapeHtml(a.catLabel) + "</p>" +
+      '<p class="card-date">' + escapeHtml(articleDateLabel(a)) + "</p>" +
+      "<h3>" + escapeHtml(a.title) + "</h3>" +
+      '<ul class="chips">' +
+      '<li class="chip chip-time">' + articleReadMinutes(a) + "分で読める</li>" +
+      '<li class="chip chip-level">' + escapeHtml(a.level) + "</li>" +
+      '<li class="chip chip-point">' + escapeHtml(a.point) + "</li></ul>" +
+      "<p>" + escapeHtml(a.summary) + "</p>";
+    if (a.slug) {
+      return '<article class="card"><a class="card-link" href="articles/' +
+        encodeURIComponent(a.slug) + '.html">' + inner + "</a></article>";
+    }
+    return '<article class="card">' + inner + "</article>";
+  }
+  function render() {
+    var q = search.value.trim().toLowerCase();
+    var sorted = ARTICLES.slice().sort(function (a, b) {
+      if (a.date && b.date) return b.date < a.date ? -1 : 1;
+      if (a.date) return -1;
+      if (b.date) return 1;
+      return 0;
+    });
+    var hits = sorted.filter(function (a) {
+      if (activeCat !== "all" && a.cat !== activeCat) return false;
+      if (!q) return true;
+      return (a.title + " " + a.summary + " " + a.catLabel).toLowerCase().indexOf(q) !== -1;
+    });
+    list.innerHTML = hits.map(cardHtml).join("");
+    empty.hidden = hits.length !== 0;
+    count.textContent = hits.length + "件の記事を表示しています";
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      activeCat = b.getAttribute("data-cat");
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  search.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

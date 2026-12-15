@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用語集｜治験のミライ</title>
+<meta name="description" content="治験のミライの用語集。治験×生成AIの記事に出てくる言葉を、五十音順と検索で引けます。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">治験のミライ</a>
+    <nav aria-label="メニュー">
+      <a href="index.html">トップ</a>
+      <a href="articles.html">記事一覧</a>
+      <a href="glossary.html" aria-current="page">用語集</a>
+      <a href="index.html#categories">カテゴリ</a>
+      <a href="index.html#about">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>用語集</h1>
+      <p>記事に出てくる言葉を置いていきます。気になる言葉で探すか、五十音の行で絞ってください。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="toolbar" role="search">
+        <label for="glossary-search">用語を探す</label>
+        <input class="search-input" id="glossary-search" type="search" placeholder="例：ICH、一次情報、検証" autocomplete="off">
+        <div class="filter-row" id="glossary-rows" role="group" aria-label="五十音の行で絞り込む"></div>
+        <p class="result-count" id="glossary-count" aria-live="polite"></p>
+      </div>
+      <div id="glossary-list"></div>
+      <div class="empty" id="glossary-empty" hidden>
+        <p>見つかりませんでした。言葉を短くするか、行を「すべて」に戻してみてください。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>治験のミライ｜生成AIと一緒に進める、治験の現場の話</p>
+  </div>
+</footer>
+<script src="glossary.js"></script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("glossary-list");
+  var empty = document.getElementById("glossary-empty");
+  var count = document.getElementById("glossary-count");
+  var search = document.getElementById("glossary-search");
+  var rowBox = document.getElementById("glossary-rows");
+  var activeRow = "all";
+
+  var ROWS = [
+    ["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"],
+    ["さ", "さしすせそざじずぜぞ"], ["た", "たちつてとだぢづでど"],
+    ["な", "なにぬねの"], ["は", "はひふへほばびぶべぼぱぴぷぺぽ"],
+    ["ま", "まみむめも"], ["や", "やゆよ"],
+    ["ら", "らりるれろ"], ["わ", "わをん"]
+  ];
+  function rowOf(term) {
+    var first = (term.reading || "").charAt(0);
+    for (var i = 0; i < ROWS.length; i++) {
+      if (ROWS[i][1].indexOf(first) !== -1) return ROWS[i][0];
+    }
+    return "その他";
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function termId(term) { return "term-" + term.term; }
+
+  var sorted = GLOSSARY_TERMS.slice().sort(function (a, b) {
+    return a.reading < b.reading ? -1 : (a.reading > b.reading ? 1 : 0);
+  });
+
+  // 行フィルタのボタンは、実際に用語がある行だけ出す
+  var presentRows = [];
+  sorted.forEach(function (t) {
+    var r = rowOf(t);
+    if (presentRows.indexOf(r) === -1) presentRows.push(r);
+  });
+  var rowButtons = [{ row: "all", label: "すべて" }].concat(
+    presentRows.map(function (r) { return { row: r, label: r + "行" }; })
+  );
+  rowBox.innerHTML = rowButtons.map(function (b) {
+    return '<button type="button" class="filter-button" data-row="' + escapeHtml(b.row) +
+      '" aria-pressed="' + (b.row === "all" ? "true" : "false") + '">' + escapeHtml(b.label) + "</button>";
+  }).join("");
+  var buttons = Array.prototype.slice.call(rowBox.querySelectorAll(".filter-button"));
+
+  function cardHtml(t) {
+    var related = (t.related || []).map(function (r) {
+      return '<button type="button" class="related-chip" data-related="' + escapeHtml(r.t) + '">' +
+        escapeHtml(r.t) + '<span class="related-rel">' + escapeHtml(r.rel) + "</span></button>";
+    }).join("");
+    return '<article class="card term-card" id="' + escapeHtml(termId(t)) + '">' +
+      "<h3>" + escapeHtml(t.term) + "</h3>" +
+      '<p class="term-full">' + escapeHtml(t.full) + "</p>" +
+      "<p>" + escapeHtml(t.desc) + "</p>" +
+      (related ? '<p class="related-label">関連する用語</p><div class="related-row">' + related + "</div>" : "") +
+      "</article>";
+  }
+
+  function render() {
+    var q = search.value.trim().toLowerCase();
+    var hits = sorted.filter(function (t) {
+      if (activeRow !== "all" && rowOf(t) !== activeRow) return false;
+      if (!q) return true;
+      return (t.term + " " + t.reading + " " + t.full + " " + t.desc).toLowerCase().indexOf(q) !== -1;
+    });
+    var html = "", lastRow = null, group = [];
+    function flush() {
+      if (group.length) html += '<div class="cards term-cards">' + group.join("") + "</div>";
+      group = [];
+    }
+    hits.forEach(function (t) {
+      var r = rowOf(t);
+      if (r !== lastRow) {
+        flush();
+        html += '<h2 class="glossary-row-title">' + escapeHtml(r) + "行</h2>";
+        lastRow = r;
+      }
+      group.push(cardHtml(t));
+    });
+    flush();
+    list.innerHTML = html;
+    empty.hidden = hits.length !== 0;
+    count.textContent = hits.length + "件の用語を表示しています";
+  }
+
+  function goToTerm(name) {
+    var target = null;
+    sorted.forEach(function (t) { if (t.term === name) target = t; });
+    if (!target) return;
+    // 検索や行フィルタで隠れている場合は、解除してから移動する
+    if (!document.getElementById(termId(target))) {
+      search.value = "";
+      activeRow = "all";
+      buttons.forEach(function (x) {
+        x.setAttribute("aria-pressed", x.getAttribute("data-row") === "all" ? "true" : "false");
+      });
+      render();
+    }
+    var el = document.getElementById(termId(target));
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("term-flash");
+    void el.offsetWidth;
+    el.classList.add("term-flash");
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      activeRow = b.getAttribute("data-row");
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  search.addEventListener("input", render);
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-related]") : null;
+    if (btn) goToTerm(btn.getAttribute("data-related"));
+  });
+  render();
+})();
+</script>
+</body>
+</html>
