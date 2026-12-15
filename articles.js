@@ -21,7 +21,7 @@ var ARTICLES = [
     slug: null,
     title: "サンプル：議事メモの下書きをAIに任せるときの線引き",
     summary: "任せていい作業と、人が確かめる作業を分ける考え方のサンプルカードです。",
-    date: null,
+    date: "2026-12-13",
     chars: 3000,
     level: "実務者向け",
     point: "対比図あり",
@@ -33,7 +33,7 @@ var ARTICLES = [
     slug: null,
     title: "サンプル：もっともらしい出力に引っかからないために",
     summary: "出典を確認する習慣を、日常の作業にどう組み込むかのサンプルカードです。",
-    date: null,
+    date: "2026-12-13",
     chars: 2500,
     level: "実務者向け",
     point: "チェックリストあり",
@@ -44,10 +44,12 @@ var ARTICLES = [
 function articleReadMinutes(article) {
   return Math.max(1, Math.ceil((article.chars || 0) / 500));
 }
+// 記載日は全記事必須（2026-12-16、なみちゃん指示）。サンプルも記載日を入れる。
 function articleDateLabel(article) {
-  if (!article.date) return "サンプル";
+  if (!article.date) return "記載日：未設定";
   var p = article.date.split("-");
-  return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+  var label = "記載日：" + p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+  return article.sample ? label + "（サンプル）" : label;
 }
 
 function escapeArticleHtml(s) {
