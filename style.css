@@ -86,6 +86,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-
 .hero-subtitle { font-size: 26px; margin: 0 0 24px; line-height: 1.6; }
 .hero-subtitle .phrase { display: inline-block; }
 .hero-lead { font-size: 19px; max-width: 38em; margin: 0 0 32px; }
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0}
 .button {
   display: inline-flex; align-items: center; min-height: 52px;
   background: #ffffff; color: var(--teal-dark);
