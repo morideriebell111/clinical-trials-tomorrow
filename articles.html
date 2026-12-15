@@ -15,8 +15,6 @@
       <a href="index.html">トップ</a>
       <a href="articles.html" aria-current="page">記事一覧</a>
       <a href="glossary.html">用語集</a>
-      <a href="index.html#categories">カテゴリ</a>
-      <a href="index.html#about">このサイトについて</a>
     </nav>
   </div>
 </header>
@@ -62,6 +60,13 @@
   var search = document.getElementById("article-search");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-button"));
   var activeCat = "all";
+  var requestedCat = new URLSearchParams(location.search).get("cat");
+  if (buttons.some(function (b) { return b.getAttribute("data-cat") === requestedCat; })) {
+    activeCat = requestedCat;
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === activeCat ? "true" : "false");
+    });
+  }
 
   function render() {
     var q = search.value.trim().toLowerCase();

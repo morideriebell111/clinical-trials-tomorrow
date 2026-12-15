@@ -11,13 +11,10 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="index.html">治験のミライ</a>
-    <nav aria-label="ページ内メニュー">
-      <a href="#latest">最新の話題</a>
+    <nav aria-label="メニュー">
+      <a href="index.html" aria-current="page">トップ</a>
       <a href="articles.html">記事一覧</a>
       <a href="glossary.html">用語集</a>
-      <a href="#categories">カテゴリ</a>
-      <a href="#keyword">今日のキーワード</a>
-      <a href="#about">このサイトについて</a>
     </nav>
   </div>
 </header>
@@ -37,6 +34,23 @@
     </div>
   </section>
 
+
+  <nav class="toc wrap" aria-label="目次">
+    <p class="toc-title">目次</p>
+    <ol class="toc-list">
+      <li><a href="#latest"><span class="toc-no">01</span>最新の話題</a></li>
+      <li><a href="#categories"><span class="toc-no">02</span>カテゴリ</a>
+        <ul class="toc-sub">
+          <li><a href="articles.html?cat=jitsumu">実務で役立つネタ</a></li>
+          <li><a href="articles.html?cat=kisei">規制・ガイダンス</a></li>
+          <li><a href="articles.html?cat=shippai">失敗・注意事例</a></li>
+        </ul>
+      </li>
+      <li><a href="#keyword"><span class="toc-no">03</span>今日のキーワード</a></li>
+      <li><a href="#about"><span class="toc-no">04</span>このサイトについて</a></li>
+    </ol>
+  </nav>
+
   <section id="latest" class="section">
     <div class="wrap">
       <h2><span class="section-no">01</span>最新の話題</h2>
@@ -50,15 +64,15 @@
       <h2><span class="section-no">02</span>カテゴリ</h2>
       <div class="cards">
         <article class="card">
-          <h3><a href="articles.html">実務で役立つネタ</a></h3>
+          <h3><a href="articles.html?cat=jitsumu">実務で役立つネタ</a></h3>
           <p>日々の臨床開発の仕事で、生成AIをどう使うか。任せる範囲の決め方から、確認の仕方まで。</p>
         </article>
         <article class="card">
-          <h3><a href="articles.html">規制・ガイダンス</a></h3>
+          <h3><a href="articles.html?cat=kisei">規制・ガイダンス</a></h3>
           <p>当局やICHの動きを、一次情報に基づいて。案なのか確定なのかを分けて書きます。</p>
         </article>
         <article class="card">
-          <h3><a href="articles.html">失敗・注意事例</a></h3>
+          <h3><a href="articles.html?cat=shippai">失敗・注意事例</a></h3>
           <p>当局が注意した事例や、現場で起きがちな落とし穴。同じ轍を踏まないためのメモです。</p>
         </article>
       </div>
