@@ -63,41 +63,15 @@
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-button"));
   var activeCat = "all";
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function cardHtml(a) {
-    var inner =
-      '<p class="card-cat">' + escapeHtml(a.catLabel) + "</p>" +
-      '<p class="card-date">' + escapeHtml(articleDateLabel(a)) + "</p>" +
-      "<h3>" + escapeHtml(a.title) + "</h3>" +
-      '<ul class="chips">' +
-      '<li class="chip chip-time">' + articleReadMinutes(a) + "分で読める</li>" +
-      '<li class="chip chip-level">' + escapeHtml(a.level) + "</li>" +
-      '<li class="chip chip-point">' + escapeHtml(a.point) + "</li></ul>" +
-      "<p>" + escapeHtml(a.summary) + "</p>";
-    if (a.slug) {
-      return '<article class="card"><a class="card-link" href="articles/' +
-        encodeURIComponent(a.slug) + '.html">' + inner + "</a></article>";
-    }
-    return '<article class="card">' + inner + "</article>";
-  }
   function render() {
     var q = search.value.trim().toLowerCase();
-    var sorted = ARTICLES.slice().sort(function (a, b) {
-      if (a.date && b.date) return b.date < a.date ? -1 : 1;
-      if (a.date) return -1;
-      if (b.date) return 1;
-      return 0;
-    });
+    var sorted = sortedArticles();
     var hits = sorted.filter(function (a) {
       if (activeCat !== "all" && a.cat !== activeCat) return false;
       if (!q) return true;
       return (a.title + " " + a.summary + " " + a.catLabel).toLowerCase().indexOf(q) !== -1;
     });
-    list.innerHTML = hits.map(cardHtml).join("");
+    list.innerHTML = hits.map(articleCardHtml).join("");
     empty.hidden = hits.length !== 0;
     count.textContent = hits.length + "件の記事を表示しています";
   }

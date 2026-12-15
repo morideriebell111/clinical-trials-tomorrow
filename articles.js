@@ -49,3 +49,34 @@ function articleDateLabel(article) {
   var p = article.date.split("-");
   return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
 }
+
+function escapeArticleHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+// カード描画はトップと記事一覧で共有する。手書きカードを作らないこと。
+function articleCardHtml(a) {
+  var inner =
+    '<p class="card-cat">' + escapeArticleHtml(a.catLabel) + "</p>" +
+    '<p class="card-date">' + escapeArticleHtml(articleDateLabel(a)) + "</p>" +
+    "<h3>" + escapeArticleHtml(a.title) + "</h3>" +
+    '<ul class="chips">' +
+    '<li class="chip chip-time">' + articleReadMinutes(a) + "分で読める</li>" +
+    '<li class="chip chip-level">' + escapeArticleHtml(a.level) + "</li>" +
+    '<li class="chip chip-point">' + escapeArticleHtml(a.point) + "</li></ul>" +
+    "<p>" + escapeArticleHtml(a.summary) + "</p>";
+  if (a.slug) {
+    return '<article class="card"><a class="card-link" href="articles/' +
+      encodeURIComponent(a.slug) + '.html">' + inner + "</a></article>";
+  }
+  return '<article class="card">' + inner + "</article>";
+}
+function sortedArticles() {
+  return ARTICLES.slice().sort(function (a, b) {
+    if (a.date && b.date) return b.date < a.date ? -1 : 1;
+    if (a.date) return -1;
+    if (b.date) return 1;
+    return 0;
+  });
+}

@@ -41,6 +41,15 @@
   }
 })();
 
+// --- 最新の話題（トップ） ---
+// articles.js が唯一の情報源。日付の新しい順に3件、サンプルは実記事の後ろ。
+(function () {
+  "use strict";
+  var list = document.getElementById("latest-list");
+  if (!list || typeof ARTICLES === "undefined") return;
+  list.innerHTML = sortedArticles().slice(0, 3).map(articleCardHtml).join("");
+})();
+
 /* ヒーロー背景「Shift」
    Codrops「Ambient Canvas Backgrounds」(Sean Free) の Shift を統合・改変。
    ぬこ様の実験ページ（5デモ切り替え）の実装を参考にした:
