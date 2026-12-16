@@ -5,6 +5,32 @@ var ARTICLES = [
   {
     cat: "kisei",
     catLabel: "規制・ガイダンス",
+    slug: "health-canada-decentralized-ai",
+    title: "カナダ保健省、分散型治験ガイダンスでAIを名指し。検証だけでなく試験中の性能監視まで",
+    summary: "Health Canadaの分散型治験ガイダンスは、AIの意図した用途の検証と、治験期間を通じた性能監視を求めています。対象範囲と実務への示唆を一次情報で確認します。",
+    date: "2026-12-16",
+    chars: 1302,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "アルゴリズムドリフト",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "fda-ai-draft-guidance-2025",
+    title: "FDA初のAIドラフトガイダンス。使用文脈ごとに信頼性を確かめる7ステップ",
+    summary: "FDAのAIドラフトガイダンス（2025年1月）は、規制判断を支えるAIについて、使用文脈（COU）ごとのリスクベース信頼性評価を求めています。",
+    date: "2026-12-16",
+    chars: 1355,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "使用文脈（COU）",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
     slug: "ich-e6r3-annex2",
     title: "ICH E6(R3) Annex 2が確定。まず確認したい3つのこと",
     summary: "Annex 2は2026年6月3日に採択され、Principles・Annex 1と統合されました。単体で読まないこと、対象範囲、単独版の提供期限を一次情報で確認します。",
@@ -74,11 +100,12 @@ function articleCardHtml(a) {
   }
   return '<article class="card">' + inner + "</article>";
 }
+// 並び順: 記載日の新しい順（2026-12-16、なみちゃん確認済み）。
 function sortedArticles() {
   return ARTICLES.slice().sort(function (a, b) {
-    if (a.date && b.date) return b.date < a.date ? -1 : 1;
-    if (a.date) return -1;
-    if (b.date) return 1;
-    return 0;
+    if (a.date === b.date) return 0;
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+    return b.date < a.date ? -1 : 1;
   });
 }
