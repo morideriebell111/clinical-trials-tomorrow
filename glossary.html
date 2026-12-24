@@ -99,7 +99,7 @@
   function cardHtml(t) {
     var related = (t.related || []).map(function (r) {
       return '<button type="button" class="related-chip" data-related="' + escapeHtml(r.t) + '">' +
-        escapeHtml(r.t) + '<span class="related-rel">' + escapeHtml(r.rel) + "</span></button>";
+        escapeHtml(r.t) + "</button>";
     }).join("");
     return '<article class="card term-card" id="' + escapeHtml(termId(t)) + '">' +
       "<h3>" + escapeHtml(t.term) + "</h3>" +

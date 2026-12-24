@@ -195,7 +195,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-
 .related-label{color:var(--teal);font-size:16px;margin:18px 0 8px}
 .related-row{display:flex;flex-wrap:wrap;gap:8px}
 .related-chip{font:inherit;font-size:16px;line-height:1.35;min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal-dark);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.related-rel{color:var(--muted);font-size:15px}
 .term-flash{animation:term-flash 1.6s ease-out}
 @keyframes term-flash{0%{box-shadow:0 0 0 4px #d9a441}100%{box-shadow:0 2px 10px rgba(15,94,107,.06)}}
 .keyword-source{color:var(--teal);font-size:16px;margin:0 0 8px}
