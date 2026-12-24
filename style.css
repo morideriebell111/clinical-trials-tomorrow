@@ -121,14 +121,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-
 .chip-point { background: #ffffff; color: var(--teal-dark); border: 1px solid var(--teal); }
 
 /* 流れ図 */
-.flow { margin: 40px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-.flow figcaption { font-size: 21px; color: var(--teal-dark); margin-bottom: 20px; }
-.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 16px; }
-.flow-steps li {
-  position: relative; background: var(--mint); border-radius: 16px; padding: 18px;
-}
-.flow-name { display: block; font-size: 20px; color: var(--teal-dark); }
-.flow-desc { display: block; font-size: 16px; color: var(--muted); }
 
 /* キーワード */
 .keyword-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; border-top: 4px solid var(--teal); }
