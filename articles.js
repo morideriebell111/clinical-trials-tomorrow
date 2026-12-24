@@ -5,6 +5,32 @@ var ARTICLES = [
   {
     cat: "kisei",
     catLabel: "規制・ガイダンス",
+    slug: "imdrf-gmlp-2025",
+    title: "IMDRFのGMLP最終文書。生成AIの基盤モデルは「出所が自社でない」こと自体がリスク",
+    summary: "IMDRFのGMLP最終文書（2025年1月27日付）は、生成AIが使う基盤モデルについて、製造業者の管理下にないことが固有のリスクを生みうると明記しています。",
+    date: "2026-12-25",
+    chars: 1352,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "基盤モデル",
+    sample: false
+  },
+  {
+    cat: "jitsumu",
+    catLabel: "実務で役立つネタ",
+    slug: "fda-elsa-2025",
+    title: "FDA、生成AIツールElsaを全庁展開。プロトコル審査の加速に使う",
+    summary: "FDAは2025年6月2日、生成AIツールElsaを全庁展開しました。臨床プロトコル審査の加速などに使うとされ、規制対象企業の提出データでは学習しない設計です。",
+    date: "2026-12-25",
+    chars: 1139,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "Elsa",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
     slug: "health-canada-decentralized-ai",
     title: "カナダ保健省、分散型治験ガイダンスでAIを名指し。検証だけでなく試験中の性能監視まで",
     summary: "Health Canadaの分散型治験ガイダンスは、AIの意図した用途の検証と、治験期間を通じた性能監視を求めています。対象範囲と実務への示唆を一次情報で確認します。",
