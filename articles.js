@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "shippai",
+    catLabel: "失敗・注意事例",
+    slug: "icu-ai-letter-retraction-2025",
+    title: "「整形だけ」のはずが存在しない文献が15件中10件。ICUのAIレターが撤回",
+    summary: "Intensive Care Medicine誌のAIレターは、文献15件中10件が実在を確認できず撤回されました。PubMed IDを生成AIで文献リストへ変換したことが原因と説明されています。",
+    date: "2026-12-26",
+    chars: 1340,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "存在しない文献",
+    sample: false
+  },
+  {
+    cat: "shippai",
+    catLabel: "失敗・注意事例",
+    slug: "fda-purolea-ai-warning-letter-2026",
+    title: "AIに文書作成を丸投げしたらFDA警告書。「AIが教えてくれなかった」は通じない",
+    summary: "FDAは2026年4月2日、AIエージェントに規格書や手順書を作らせて人の確認なしに使っていた製造所へ警告書を出しました。未確認は21 CFR 211.22(c)違反と明記されています。",
+    date: "2026-12-26",
+    chars: 1121,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "品質部門（QU）",
+    sample: false
+  },
+  {
     cat: "kisei",
     catLabel: "規制・ガイダンス",
     slug: "imdrf-gmlp-2025",
