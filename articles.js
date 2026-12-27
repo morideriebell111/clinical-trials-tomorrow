@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "jitsumu",
+    catLabel: "実務で役立つネタ",
+    slug: "custom-gpt-site-questions-sleep-smart-2025",
+    title: "実施施設の「手順どうだっけ？」に即答するカスタムGPT。10か月で785件、75％に回答",
+    summary: "大規模ランダム化試験Sleep SMARTで、実施施設の手順質問に答えるカスタムGPTを10か月運用したところ、785件の75％に回答し、誤解を招く回答は1％でした。中央チームの監視が前提です。",
+    date: "2026-12-27",
+    chars: 1229,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "カスタムGPT",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "eu-pharma-legislation-2026",
+    title: "EU医薬品法制パッケージが施行。全面適用は2028年12月24日、規制サンドボックスは先行",
+    summary: "EU医薬品法制パッケージ（規則（EU）2026/2648・指令（EU）2026/2649）は2026年12月23日に施行されました。全面適用は2028年12月24日で、規制サンドボックスなど一部は先行適用されます。",
+    date: "2026-12-27",
+    chars: 1475,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "規制サンドボックス",
+    sample: false
+  },
+  {
     cat: "shippai",
     catLabel: "失敗・注意事例",
     slug: "icu-ai-letter-retraction-2025",
