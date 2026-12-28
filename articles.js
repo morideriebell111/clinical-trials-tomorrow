@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "fda-pccp-ai-device-2025",
+    title: "AIモデルの更新を事前に約束しておく。FDAのPCCP最終ガイダンス",
+    summary: "FDAのPCCP最終ガイダンス（2025年8月版が最終版）は、AI搭載医療機器の予定変更、開発・検証・実装の方法、影響評価を事前に書き、販売申請の一部として審査を受ける形を示しています。",
+    date: "2026-12-28",
+    chars: 1055,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "PCCP（事前変更管理計画）",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "eu-ai-act-high-risk-postponed-2026",
+    title: "EU AI法の高リスク義務は後ろ倒し。でも「全部延期」ではない",
+    summary: "Digital Omnibus on AI（規則（EU）2026/1744）は2026年7月27日に施行され、高リスクAI義務は附属書IIIで2027年12月2日、附属書Iで2028年8月2日からに後ろ倒しされました。",
+    date: "2026-12-28",
+    chars: 1154,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "高リスクAI",
+    sample: false
+  },
+  {
     cat: "jitsumu",
     catLabel: "実務で役立つネタ",
     slug: "custom-gpt-site-questions-sleep-smart-2025",
