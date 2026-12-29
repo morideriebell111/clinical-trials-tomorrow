@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>患者に合う治験を探すTrialGPT。候補を絞り、基準ごとに根拠を示して順位付け｜治験のミライ</title>
+<meta name="description" content="TrialGPTは、候補治験の検索、選択基準ごとの適格性判定、治験ごとの順位付けを3段階で行います。スクリーニング時間は42.6％減りましたが、合成患者などでの評価です。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">治験のミライ</a>
+    <nav aria-label="メニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../articles.html">記事一覧</a>
+      <a href="../glossary.html">用語集</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article>
+    <div class="wrap article-wrap article-head">
+      <p class="card-cat">実務で役立つネタ</p>
+      <h1>患者に合う治験を探すTrialGPT。候補を絞り、基準ごとに根拠を示して順位付け</h1>
+      <ul class="chips">
+        <li class="chip chip-time">3分で読める</li>
+        <li class="chip chip-level">実務者向け</li>
+        <li class="chip chip-point">一次情報リンク付き</li>
+      </ul>
+      <p class="card-date">記載日：2026年12月30日</p>
+      <p class="glossary-link"><a href="../glossary.html">分からない言葉を用語集で調べる</a></p>
+      <p class="article-lead">探す、基準ごとに確かめる、並べる。この3段階を分けたことがTrialGPTの作りです。人の確認を外す仕組みではありません。</p>
+    </div>
+    <div class="wrap article-wrap article-body">
+      <div class="callout">
+        <p>結論から書きます。Nature Communicationsに2024年11月18日付で掲載されたTrialGPTは、大規模言語モデルで患者と治験を照合する枠組みです。候補治験の検索、選択基準ごとの適格性予測、治験ごとのスコア付けという3つのモジュールで構成されています。</p>
+      </div>
+      <h2>1. 3段階で何をするのか</h2>
+      <p>最初にTrialGPT-Retrievalが、患者情報から候補治験を絞り込みます。次にTrialGPT-Matchingが、選択基準ごとに、患者情報との関連の説明、根拠となる文の位置、適格かどうかの分類を出します。最後にTrialGPT-Rankingが、その結果を治験ごとのスコアにまとめます。</p>
+      <p>評価には、183人の合成患者と、75,000件を超える治験の注釈を含む3つのコホートが使われました。検索では、最初の集合の6％未満を使って、関連する治験の90％超を回収できました。</p>
+      <h2>2. 数字の読み方</h2>
+      <p>患者と基準の組み合わせ1,015件を人が評価した結果、TrialGPT-Matchingの正確さは87.3％でした。論文は、専門家の性能に近いと述べています。</p>
+      <p>米国国立がん研究所（NCI）でのパイロット利用者調査では、スクリーニング時間が42.6％減りました。ただし論文は、このパイロット調査の対象人数が限られていることを限界として挙げています。</p>
+      <p>また、評価は患者の自由文の要約を使ったもので、経時的な診療記録、検査値、画像、構造化データ、電子カルテとの統合は評価されていません。地理的な条件や治験の募集状況も、この評価では扱われていません。</p>
+      <h2>3. 現場で使うなら</h2>
+      <p>ここからは私の見方です。基準ごとの説明と根拠文を示す形は、担当者がAIの判定を確かめ直すための材料になります。逆に、最終スコアだけを見て候補を決めると、どの基準で迷ったのかが見えなくなります。</p>
+      <p>論文も、治験の照合を完全に自動化して人の担当者を外すことを正当化するものではないと明記しています。医療AIの導入では専門家が常に関与し、TrialGPTの結果は効率を上げるための支援として使う、という位置づけです。</p>
+      <p>日本の治験や日本語の患者情報で同じ性能が出るかは、この論文では確認していません。</p>
+      <section class="source-box" aria-labelledby="sources-title">
+        <h2 id="sources-title">一次情報</h2>
+        <p>この記事の事実は、Nature Communications論文のPMC掲載本文で確認しました（2026年12月30日確認）。現在の運用状況や、日本での利用可否は、この記事では確認していません。</p>
+        <ul>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11574183/">Nature Communications：Matching patients to clinical trials with large language models（2024年11月18日）</a></li>
+        </ul>
+      </section>
+      <p><a class="back-link" href="../articles.html">記事一覧に戻る</a></p>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>治験のミライ｜生成AIと一緒に進める、治験の現場の話</p>
+  </div>
+</footer>
+</body>
+</html>

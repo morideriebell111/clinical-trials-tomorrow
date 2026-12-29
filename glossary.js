@@ -264,7 +264,28 @@ var GLOSSARY_TERMS = [
       { t: "ドラッグ・ロス", rel: "あわせて読む" },
       { t: "一次情報", rel: "確認先" }
     ]
+  }  ,
+  {
+    term: "計画的行動理論",
+    reading: "けいかくてきこうどうりろん",
+    full: "Theory of Planned Behavior (TPB)",
+    desc: "態度、周囲の規範、行動を自分で統制できるという感覚が、行動の意図を形作るという理論。治験FAQをGPT-4oで書き換えた調査では、この枠組みで態度と参加意向の変化が測られました。",
+    related: [
+      { t: "一次情報", rel: "確認先" },
+      { t: "生成AIの検証", rel: "確かめる作業" }
+    ]
+  },
+  {
+    term: "TrialGPT",
+    reading: "とらいあるじーぴーてぃー",
+    full: "TrialGPT",
+    desc: "大規模言語モデルで患者と治験を照合する枠組み。候補治験の検索、選択基準ごとの適格性予測、治験ごとのスコア付けを3段階で行い、基準ごとの説明と根拠文も示します。人の担当者を外す仕組みではありません。",
+    related: [
+      { t: "生成AIの検証", rel: "確かめる作業" },
+      { t: "一次情報", rel: "確認先" }
+    ]
   }
+
 ];
 
 // 用語が出てくる記事（slug）。記事追加時にここも更新する。
@@ -341,6 +362,12 @@ var TERM_ARTICLES = {
   "先駆加算": [
     "yakka-kaitei-kasan-2027"
   ],
+  "計画的行動理論": [
+    "jmir-ai-faq-gpt4o-2026"
+  ],
+  "TrialGPT": [
+    "trialgpt-patient-matching-2024"
+  ],
   "一次情報": [
     "ich-e6r3-annex2",
     "health-canada-decentralized-ai",
@@ -355,7 +382,9 @@ var TERM_ARTICLES = {
     "eu-ai-act-high-risk-postponed-2026",
     "eclinicalmedicine-data-leakage-retraction-2026",
     "meti-innovative-medicines-subsidy-2027",
-    "yakka-kaitei-kasan-2027"
+    "yakka-kaitei-kasan-2027",
+    "jmir-ai-faq-gpt4o-2026",
+    "trialgpt-patient-matching-2024"
   ]
 };
 

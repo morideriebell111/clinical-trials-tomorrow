@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "jitsumu",
+    catLabel: "実務で役立つネタ",
+    slug: "jmir-ai-faq-gpt4o-2026",
+    title: "治験FAQをGPT-4oで書き換えたら態度は変わるか。全体では有意差なし、65歳以上では差",
+    summary: "JMIR AIの比較調査では、GPT-4oで書き換えた治験FAQと元のFAQで、態度などの変化に全体として有意な差はありませんでした。65歳以上では態度の変化に差が見られました。",
+    date: "2026-12-30",
+    chars: 1337,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "計画的行動理論",
+    sample: false
+  },
+  {
+    cat: "jitsumu",
+    catLabel: "実務で役立つネタ",
+    slug: "trialgpt-patient-matching-2024",
+    title: "患者に合う治験を探すTrialGPT。候補を絞り、基準ごとに根拠を示して順位付け",
+    summary: "TrialGPTは、候補治験の検索、選択基準ごとの適格性判定、治験ごとの順位付けを3段階で行います。スクリーニング時間は42.6％減りましたが、合成患者などでの評価です。",
+    date: "2026-12-30",
+    chars: 1110,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "TrialGPT",
+    sample: false
+  },
+  {
     cat: "mirai",
     catLabel: "医薬品開発のミライ",
     slug: "yakka-kaitei-kasan-2027",
