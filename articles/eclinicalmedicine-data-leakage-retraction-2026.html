@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>論文の記述では見えないデータリーケージ。コード点検で判明し、AI診断論文が撤回｜治験のミライ</title>
+<meta name="description" content="eClinicalMedicineのAI診断論文は、評価過程のデータリーケージが論文の記述では分からず、Pythonコードの点検で判明しました。再解析で性能と重要脳領域が大きく変わり、撤回されました。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">治験のミライ</a>
+    <nav aria-label="メニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../articles.html">記事一覧</a>
+      <a href="../glossary.html">用語集</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article>
+    <div class="wrap article-wrap article-head">
+      <p class="card-cat">失敗・注意事例</p>
+      <h1>論文の記述では見えないデータリーケージ。コード点検で判明し、AI診断論文が撤回</h1>
+      <ul class="chips">
+        <li class="chip chip-time">3分で読める</li>
+        <li class="chip chip-level">実務者向け</li>
+        <li class="chip chip-point">一次情報リンク付き</li>
+      </ul>
+      <p class="card-date">記載日：2026年12月29日</p>
+      <p class="article-lead">方法の文章が整っていても、評価の仕組み自体に漏れがあれば性能は信用できません。この事例では、漏れは文章ではなくコードに残っていました。</p>
+    </div>
+    <div class="wrap article-wrap article-body">
+      <div class="callout">
+        <p>結論から書きます。eClinicalMedicine誌2025年10月号に掲載された、説明可能AIで自閉症診断に関わる脳領域を特定する論文は、評価過程のデータリーケージを直すと報告性能と重要とされた脳領域が大きく変わったため、撤回されました。撤回通知は2026年11月23日にオンライン公開されています。</p>
+      </div>
+      <h2>1. 何が起きたのか</h2>
+      <p>2026年3月、読者からデータリーケージの可能性を指摘するレターが同誌に届きました。撤回通知によると、この問題は掲載論文の記述からは明らかではなく、Pythonコードを点検して初めて分かりました。</p>
+      <p>著者らが調べた結果、2026年6月に、元の評価パイプラインにあった意図しない方法上のリーケージに関連して性能が下がることを確認しました。同年6月24日には編集部が懸念表明を出し、著者らは全データの徹底した再解析を始めました。</p>
+      <p>2026年8月に再解析が終わり、リーケージを直すと、報告された性能と、解釈可能性の解析で示された脳領域の相対的な目立ち方が大きく変わることが確認されました。撤回通知は、出版倫理委員会（COPE）のガイドラインに従って前版を撤回するとし、著者らが終始全面的に協力したことも記しています。</p>
+      <h2>2. 治験の現場に置き換えるなら</h2>
+      <p>ここからは私の見方です。AIの性能を確かめるとき、プロトコルや報告書の文章だけを読んでも、評価データの分け方や前処理の順序までは見えないことがあります。文章の確認と、コードや解析パイプラインの確認は、別の作業として分けておく必要があります。</p>
+      <p>実務では、学習用と評価用をどう分けたか、前処理をいつ行ったか、再解析したら何が変わるかを、後からたどれる形で残すことが大事です。性能の数字だけを先に共有せず、その数字がどの評価手順で出たかまで一緒に出す習慣が、今回のような見落としを減らします。</p>
+      <section class="source-box" aria-labelledby="sources-title">
+        <h2 id="sources-title">一次情報</h2>
+        <p>この記事の事実は、eClinicalMedicine誌の撤回通知そのもので確認しました（2026年12月29日確認）。リーケージが具体的にどの処理で起きたかは、撤回通知には書かれていないため、この記事では確認していません。</p>
+        <ul>
+          <li><a href="https://www.thelancet.com/pdfs/journals/eclinm/PIIS2589-5370(26)00610-3.pdf">eClinicalMedicine：Retraction notice to “Identification of critical brain regions for autism diagnosis from fMRI data using explainable AI: an observational analysis of the ABIDE dataset”（2026年11月23日オンライン公開）</a></li>
+        </ul>
+        <p>元の論文の性能の数値や、再解析後の具体的な数値は、この記事では確認していません。</p>
+      </section>
+      <p><a class="back-link" href="../articles.html">記事一覧に戻る</a></p>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>治験のミライ｜生成AIと一緒に進める、治験の現場の話</p>
+  </div>
+</footer>
+</body>
+</html>

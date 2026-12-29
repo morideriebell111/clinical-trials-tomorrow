@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "shippai",
+    catLabel: "失敗・注意事例",
+    slug: "eclinicalmedicine-data-leakage-retraction-2026",
+    title: "論文の記述では見えないデータリーケージ。コード点検で判明し、AI診断論文が撤回",
+    summary: "eClinicalMedicineのAI診断論文は、評価過程のデータリーケージが論文の記述では分からず、Pythonコードの点検で判明しました。再解析で性能と重要脳領域が大きく変わり、撤回されました。",
+    date: "2026-12-29",
+    chars: 1115,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "データリーケージ",
+    sample: false
+  },
+  {
+    cat: "mirai",
+    catLabel: "医薬品開発のミライ",
+    slug: "meti-innovative-medicines-subsidy-2027",
+    title: "国内上市を前提に拠点と技術移管を補助。経産省の2027年度予算案に総額1,000億円",
+    summary: "経済産業省の2027年度予算案の事業別資料に、革新的医薬品の国内開発と上市環境を支援する事業が載りました。国庫債務負担行為を含めた総額は1,000億円、2027年度予算案額は160億円です。",
+    date: "2026-12-29",
+    chars: 1024,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "ドラッグ・ロス",
+    sample: false
+  },
+  {
     cat: "kisei",
     catLabel: "規制・ガイダンス",
     slug: "fda-pccp-ai-device-2025",
