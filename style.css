@@ -216,3 +216,4 @@ section[id]{scroll-margin-top:calc(64px + env(safe-area-inset-top, 0px))}
 
 .glossary-link{margin:10px 0 0;font-size:16px}
 .glossary-link a{color:var(--teal-dark)}
+.source-box a{overflow-wrap:anywhere}

@@ -3,6 +3,19 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "mirai",
+    catLabel: "医薬品開発のミライ",
+    slug: "yakka-kaitei-kasan-2027",
+    title: "革新的新薬の加算率引き上げ方向。骨子（案）では10％・5％引き上げ、正式決定は未確認",
+    summary: "2027年度の薬価改定で、革新的な新薬に対する加算率を引き上げる方向が示されています。骨子（案）の段階で、数字は正式決定前です。",
+    date: "2026-12-29",
+    chars: 1263,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "先駆加算",
+    sample: false
+  },
+  {
     cat: "shippai",
     catLabel: "失敗・注意事例",
     slug: "eclinicalmedicine-data-leakage-retraction-2026",

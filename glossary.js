@@ -254,6 +254,16 @@ var GLOSSARY_TERMS = [
       { t: "一次情報", rel: "確認先" },
       { t: "ガイダンス", rel: "あわせて読む文書" }
     ]
+  },
+  {
+    term: "先駆加算",
+    reading: "せんくかさん",
+    full: "先駆加算",
+    desc: "革新的な新薬の薬価に上乗せされる加算の一つ。現行は10〜20％で、2027年度薬価改定の骨子（案）では引き上げが示されています。正式決定は未確認です。",
+    related: [
+      { t: "ドラッグ・ロス", rel: "あわせて読む" },
+      { t: "一次情報", rel: "確認先" }
+    ]
   }
 ];
 
@@ -266,21 +276,6 @@ var TERM_ARTICLES = {
     "ich-e6r3-annex2"
   ],
   "Annex 2": [
-    "ich-e6r3-annex2"
-  ],
-  "一次情報": [
-    "eclinicalmedicine-data-leakage-retraction-2026",
-    "meti-innovative-medicines-subsidy-2027",
-    "fda-pccp-ai-device-2025",
-    "eu-ai-act-high-risk-postponed-2026",
-    "custom-gpt-site-questions-sleep-smart-2025",
-    "eu-pharma-legislation-2026",
-    "icu-ai-letter-retraction-2025",
-    "fda-purolea-ai-warning-letter-2026",
-    "imdrf-gmlp-2025",
-    "fda-elsa-2025",
-    "health-canada-decentralized-ai",
-    "fda-ai-draft-guidance-2025",
     "ich-e6r3-annex2"
   ],
   "ガイダンス": [
@@ -340,7 +335,27 @@ var TERM_ARTICLES = {
     "eclinicalmedicine-data-leakage-retraction-2026"
   ],
   "ドラッグ・ロス": [
-    "meti-innovative-medicines-subsidy-2027"
+    "meti-innovative-medicines-subsidy-2027",
+    "yakka-kaitei-kasan-2027"
+  ],
+  "先駆加算": [
+    "yakka-kaitei-kasan-2027"
+  ],
+  "一次情報": [
+    "ich-e6r3-annex2",
+    "health-canada-decentralized-ai",
+    "fda-ai-draft-guidance-2025",
+    "imdrf-gmlp-2025",
+    "fda-elsa-2025",
+    "icu-ai-letter-retraction-2025",
+    "fda-purolea-ai-warning-letter-2026",
+    "custom-gpt-site-questions-sleep-smart-2025",
+    "eu-pharma-legislation-2026",
+    "fda-pccp-ai-device-2025",
+    "eu-ai-act-high-risk-postponed-2026",
+    "eclinicalmedicine-data-leakage-retraction-2026",
+    "meti-innovative-medicines-subsidy-2027",
+    "yakka-kaitei-kasan-2027"
   ]
 };
 
