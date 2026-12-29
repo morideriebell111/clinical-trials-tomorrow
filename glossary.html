@@ -46,6 +46,7 @@
   </div>
 </footer>
 <script src="glossary.js"></script>
+<script src="articles.js"></script>
 <script>
 (function () {
   "use strict";
@@ -96,16 +97,23 @@
   }).join("");
   var buttons = Array.prototype.slice.call(rowBox.querySelectorAll(".filter-button"));
 
-  function cardHtml(t) {
-    var related = (t.related || []).map(function (r) {
-      return '<button type="button" class="related-chip" data-related="' + escapeHtml(r.t) + '">' +
-        escapeHtml(r.t) + "</button>";
+  function relatedArticleHtml(t) {
+    var slugs = (typeof TERM_RELATED_ARTICLES !== "undefined" && TERM_RELATED_ARTICLES[t.term]) || [];
+    var links = slugs.map(function (slug) {
+      var a = ARTICLES.filter(function (x) { return x.slug === slug; })[0];
+      if (!a) return "";
+      return '<li><a href="articles/' + encodeURIComponent(slug) + '.html">' + escapeHtml(a.title) + "</a></li>";
     }).join("");
+    return links ? '<p class="related-label">関連記事</p><ul class="term-articles">' + links + "</ul>" : "";
+  }
+
+  function cardHtml(t) {
     return '<article class="card term-card" id="' + escapeHtml(termId(t)) + '">' +
       "<h3>" + escapeHtml(t.term) + "</h3>" +
       '<p class="term-full">' + escapeHtml(t.full) + "</p>" +
       "<p>" + escapeHtml(t.desc) + "</p>" +
-      (related ? '<p class="related-label">関連する用語</p><div class="related-row">' + related + "</div>" : "") +
+      '<p class="term-search"><a href="articles.html?q=' + encodeURIComponent(t.term) + '">この用語で記事を探す</a></p>' +
+      relatedArticleHtml(t) +
       "</article>";
   }
 

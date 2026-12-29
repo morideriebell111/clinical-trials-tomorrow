@@ -206,3 +206,10 @@ section[id]{scroll-margin-top:calc(64px + env(safe-area-inset-top, 0px))}
 .toc-no{color:var(--teal);font-size:16px}
 .toc-sub{list-style:none;margin:0 0 8px;padding:0 0 0 44px}
 .toc-sub a{min-height:40px;font-size:16px;color:var(--muted)}
+
+.term-articles{margin:0;padding-left:1.2em;line-height:1.6}
+.term-articles a{color:var(--teal-dark)}
+.term-articles-more{color:var(--muted,#555)}
+
+.term-search{margin:14px 0 0}
+.term-search a{color:var(--teal-dark)}

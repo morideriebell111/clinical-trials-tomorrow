@@ -256,3 +256,98 @@ var GLOSSARY_TERMS = [
     ]
   }
 ];
+
+// 用語が出てくる記事（slug）。記事追加時にここも更新する。
+var TERM_ARTICLES = {
+  "ICH E6(R3)": [
+    "ich-e6r3-annex2"
+  ],
+  "Annex 1": [
+    "ich-e6r3-annex2"
+  ],
+  "Annex 2": [
+    "ich-e6r3-annex2"
+  ],
+  "一次情報": [
+    "eclinicalmedicine-data-leakage-retraction-2026",
+    "meti-innovative-medicines-subsidy-2027",
+    "fda-pccp-ai-device-2025",
+    "eu-ai-act-high-risk-postponed-2026",
+    "custom-gpt-site-questions-sleep-smart-2025",
+    "eu-pharma-legislation-2026",
+    "icu-ai-letter-retraction-2025",
+    "fda-purolea-ai-warning-letter-2026",
+    "imdrf-gmlp-2025",
+    "fda-elsa-2025",
+    "health-canada-decentralized-ai",
+    "fda-ai-draft-guidance-2025",
+    "ich-e6r3-annex2"
+  ],
+  "ガイダンス": [
+    "fda-pccp-ai-device-2025",
+    "eu-ai-act-high-risk-postponed-2026",
+    "eu-pharma-legislation-2026",
+    "imdrf-gmlp-2025",
+    "health-canada-decentralized-ai",
+    "fda-ai-draft-guidance-2025",
+    "ich-e6r3-annex2"
+  ],
+  "GCP": [
+    "fda-purolea-ai-warning-letter-2026",
+    "ich-e6r3-annex2"
+  ],
+  "Principles": [
+    "imdrf-gmlp-2025",
+    "ich-e6r3-annex2"
+  ],
+  "分散型の要素": [
+    "ich-e6r3-annex2"
+  ],
+  "リアルワールドデータ": [
+    "ich-e6r3-annex2"
+  ],
+  "アルゴリズムドリフト": [
+    "health-canada-decentralized-ai"
+  ],
+  "使用文脈（COU）": [
+    "fda-ai-draft-guidance-2025"
+  ],
+  "基盤モデル": [
+    "imdrf-gmlp-2025"
+  ],
+  "Elsa": [
+    "fda-elsa-2025"
+  ],
+  "存在しない文献": [
+    "icu-ai-letter-retraction-2025"
+  ],
+  "品質部門（QU）": [
+    "fda-purolea-ai-warning-letter-2026"
+  ],
+  "カスタムGPT": [
+    "custom-gpt-site-questions-sleep-smart-2025"
+  ],
+  "規制サンドボックス": [
+    "eu-pharma-legislation-2026"
+  ],
+  "PCCP（事前変更管理計画）": [
+    "fda-pccp-ai-device-2025"
+  ],
+  "高リスクAI": [
+    "eu-ai-act-high-risk-postponed-2026"
+  ],
+  "データリーケージ": [
+    "eclinicalmedicine-data-leakage-retraction-2026"
+  ],
+  "ドラッグ・ロス": [
+    "meti-innovative-medicines-subsidy-2027"
+  ]
+};
+
+// 本文に用語が出てこない用語の関連記事（slug）。検索リンクは残す。
+var TERM_RELATED_ARTICLES = {
+  "生成AIの検証": ["fda-ai-draft-guidance-2025"],
+  "討論の記録": ["ich-e6r3-annex2"],
+  "ハルシネーション": ["icu-ai-letter-retraction-2025"],
+  "プラグマティックな要素": ["ich-e6r3-annex2"]
+};

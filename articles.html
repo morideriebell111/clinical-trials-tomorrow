@@ -52,6 +52,7 @@
   </div>
 </footer>
 <script src="articles.js"></script>
+<script src="glossary.js"></script>
 <script>
 (function () {
   "use strict";
@@ -62,6 +63,8 @@
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-button"));
   var activeCat = "all";
   var requestedCat = new URLSearchParams(location.search).get("cat");
+  var requestedQ = new URLSearchParams(location.search).get("q");
+  if (requestedQ) search.value = requestedQ;
   if (buttons.some(function (b) { return b.getAttribute("data-cat") === requestedCat; })) {
     activeCat = requestedCat;
     buttons.forEach(function (b) {
@@ -75,7 +78,9 @@
     var hits = sorted.filter(function (a) {
       if (activeCat !== "all" && a.cat !== activeCat) return false;
       if (!q) return true;
-      return (a.title + " " + a.summary + " " + a.catLabel).toLowerCase().indexOf(q) !== -1;
+      var termSlugs = (typeof TERM_ARTICLES !== "undefined" && TERM_ARTICLES[search.value.trim()]) || null;
+      if (termSlugs) return termSlugs.indexOf(a.slug) !== -1;
+      return (a.title + " " + a.summary + " " + a.catLabel + " " + (a.keyword || "")).toLowerCase().indexOf(q) !== -1;
     });
     list.innerHTML = hits.map(articleCardHtml).join("");
     empty.hidden = hits.length !== 0;
