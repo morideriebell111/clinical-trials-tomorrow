@@ -3,6 +3,32 @@
 // 読了時間は chars から自動計算（ceil(chars/500)分、最小1）。手書きしない。
 var ARTICLES = [
   {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "ich-m15-midd-2026",
+    title: "ICH M15が確定。AIモデルも「判断への重み」と「誤った場合の影響」で評価する",
+    summary: "ICH M15は2026年1月29日にStep 4で採択され、AI/MLも対象手法の例に挙げられています。モデルリスクは、判断への重みと誤った判断の帰結を組み合わせて評価します。",
+    date: "2026-12-31",
+    chars: 1190,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "モデルリスク",
+    sample: false
+  },
+  {
+    cat: "kisei",
+    catLabel: "規制・ガイダンス",
+    slug: "ema-hma-ndsg-workplan-2025-2028",
+    title: "EMA・HMAのデータとAIワークプラン2025–2028。臨床開発AIのガイダンス起草が計画に",
+    summary: "NDSGワークプラン2025–2028は2025年3月に採択され、AIは6つのワークストリームの1つです。臨床開発におけるAIのガイダンス起草が計画に書かれています。",
+    date: "2026-12-31",
+    chars: 1074,
+    level: "実務者向け",
+    point: "一次情報リンク付き",
+    keyword: "NDSGワークプラン",
+    sample: false
+  },
+  {
     cat: "jitsumu",
     catLabel: "実務で役立つネタ",
     slug: "jmir-ai-faq-gpt4o-2026",

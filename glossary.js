@@ -285,6 +285,27 @@ var GLOSSARY_TERMS = [
       { t: "一次情報", rel: "確認先" }
     ]
   }
+  ,
+  {
+    term: "モデルリスク",
+    reading: "もでるりすく",
+    full: "model risk",
+    desc: "モデル成果が判断に持つ重みと、誤った判断の帰結を組み合わせたもの。ICH M15では、モデル評価に必要な水準を決める鍵とされています。",
+    related: [
+      { t: "ガイダンス", rel: "示した文書" },
+      { t: "一次情報", rel: "確認先" }
+    ]
+  },
+  {
+    term: "NDSGワークプラン",
+    reading: "えぬでぃーえすじーわーくぷらん",
+    full: "NDSG workplan (Network Data Steering Group workplan)",
+    desc: "EMAとEU各国当局（HMA）の合同グループNDSGが採択した、データとAIに関する2025年から2028年までの活動計画。毎年更新され、AIは6つのワークストリームの1つです。",
+    related: [
+      { t: "ガイダンス", rel: "あわせて読む文書" },
+      { t: "一次情報", rel: "確認先" }
+    ]
+  }
 
 ];
 
@@ -300,6 +321,8 @@ var TERM_ARTICLES = {
     "ich-e6r3-annex2"
   ],
   "ガイダンス": [
+    "ich-m15-midd-2026",
+    "ema-hma-ndsg-workplan-2025-2028",
     "fda-pccp-ai-device-2025",
     "eu-ai-act-high-risk-postponed-2026",
     "eu-pharma-legislation-2026",
@@ -368,7 +391,15 @@ var TERM_ARTICLES = {
   "TrialGPT": [
     "trialgpt-patient-matching-2024"
   ],
+  "モデルリスク": [
+    "ich-m15-midd-2026"
+  ],
+  "NDSGワークプラン": [
+    "ema-hma-ndsg-workplan-2025-2028"
+  ],
   "一次情報": [
+    "ich-m15-midd-2026",
+    "ema-hma-ndsg-workplan-2025-2028",
     "ich-e6r3-annex2",
     "health-canada-decentralized-ai",
     "fda-ai-draft-guidance-2025",
